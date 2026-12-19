@@ -1,6 +1,14 @@
 import { Settlement } from './types';
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+// Container builds use the same-origin Nginx proxy. Only Vite dev uses a local URL.
+const BASE_URL = import.meta.env.DEV ? (import.meta.env.VITE_API_BASE_URL || '') : '';
+const webVersion = import.meta.env.VITE_APP_VERSION;
+
+function apiFetch(url: string, init?: RequestInit) {
+  const headers = new Headers(init?.headers);
+  if (webVersion) headers.set('X-App-Version', webVersion);
+  return fetch(url, { ...init, headers });
+}
 
 interface FetchSettlementsParams {
   page?: number;
@@ -43,7 +51,7 @@ export const fetchSettlements = async ({
     params.append('isPaid', String(isPaid));
   }
 
-  const response = await fetch(`${BASE_URL}/api/account-items?${params.toString()}`);
+  const response = await apiFetch(`${BASE_URL}/api/account-items?${params.toString()}`);
   if (!response.ok) {
     throw new Error(`HTTP error! status: ${response.status}`);
   }
@@ -66,7 +74,7 @@ export const fetchSettlements = async ({
 export const addSettlements = async (newSettlementItems: Omit<Settlement, 'id' | 'isDeleted'>[]): Promise<Settlement[]> => {
   const results: Settlement[] = [];
   for (const item of newSettlementItems) {
-    const response = await fetch(`${BASE_URL}/api/account-items`, {
+    const response = await apiFetch(`${BASE_URL}/api/account-items`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -98,7 +106,7 @@ export const addSettlements = async (newSettlementItems: Omit<Settlement, 'id' |
 };
 
 export const updateSettlement = async (updatedSettlement: Settlement): Promise<Settlement> => {
-  const response = await fetch(`${BASE_URL}/api/account-items/${updatedSettlement.id}`, {
+  const response = await apiFetch(`${BASE_URL}/api/account-items/${updatedSettlement.id}`, {
     method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
@@ -130,7 +138,7 @@ export const updateSettlement = async (updatedSettlement: Settlement): Promise<S
 export const updateSettlementsStatus = async (ids: number[], isPaidStatus: boolean): Promise<number[]> => {
   const results: number[] = [];
   for (const id of ids) {
-    const currentSettlementResponse = await fetch(`${BASE_URL}/api/account-items/${id}`);
+    const currentSettlementResponse = await apiFetch(`${BASE_URL}/api/account-items/${id}`);
     if (!currentSettlementResponse.ok) {
       console.error(`Failed to fetch settlement with id ${id}. Status: ${currentSettlementResponse.status}`);
       continue;
@@ -154,7 +162,7 @@ export const updateSettlementsStatus = async (ids: number[], isPaidStatus: boole
 };
 
 export const deleteSettlement = async (id: number): Promise<void> => {
-  const response = await fetch(`${BASE_URL}/api/account-items/${id}`, {
+  const response = await apiFetch(`${BASE_URL}/api/account-items/${id}`, {
     method: 'DELETE',
   });
   if (!response.ok) {

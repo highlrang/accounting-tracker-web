@@ -1,0 +1,13 @@
+**
+!Dockerfile
+!docker/
+!docker/default.conf.template
+!docker/15-check-upstream.sh
+!dist/
+!dist/**
+**/*.map
+**/.env
+**/.env.*
+**/*.env
+**/*.key
+**/*.pem
