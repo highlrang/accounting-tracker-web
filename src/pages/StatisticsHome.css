@@ -1,0 +1,52 @@
+.simple-stats { display: flex; flex-direction: column; gap: 14px; max-width: 720px; }
+
+.simple-filter { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+.year-picker { display: flex; align-items: center; gap: 6px; }
+.year-picker strong { min-width: 64px; text-align: center; font-size: 1.1rem; color: #0f172a; }
+.year-picker button {
+  width: 36px; height: 36px; padding: 0;
+  border: 1px solid #e2e8f0; border-radius: 8px;
+  background-color: #fff; color: #334155; font-size: 1.1rem;
+}
+.year-picker button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.simple-filter .filter-select { max-width: 200px; }
+
+.stats-error { padding: 12px; color: #b91c1c; background-color: #fef2f2; border-radius: 8px; }
+
+.simple-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.simple-card {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 16px; border-radius: 12px;
+  background-color: #f8fafc; border: 1px solid #e2e8f0; min-width: 0;
+}
+.simple-card span { color: #64748b; font-size: 0.85rem; }
+.simple-card strong { font-size: 1.5rem; color: #0f172a; font-variant-numeric: tabular-nums; }
+.simple-card small { color: #64748b; font-size: 0.8rem; min-height: 1.2em; }
+.simple-card.is-danger { background-color: #fef2f2; border-color: #fecaca; }
+.simple-card.is-danger strong, .simple-card.is-danger small { color: #b91c1c; }
+
+.simple-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+.simple-table th, .simple-table td { padding: 10px 8px; border-bottom: 1px solid #f1f5f9; text-align: left; }
+.simple-table th { color: #64748b; font-size: 0.8rem; font-weight: 600; }
+.simple-table .num { text-align: right; white-space: nowrap; }
+.simple-table tfoot td { font-weight: 700; border-top: 2px solid #e2e8f0; border-bottom: none; }
+.simple-table .is-empty-month td { color: #cbd5e1; }
+.simple-loading { text-align: center !important; color: #94a3b8; padding: 2rem 0 !important; }
+
+.simple-note { margin: 0; font-size: 0.8rem; color: #94a3b8; }
+
+@media (max-width: 768px) {
+  .simple-filter .filter-select { max-width: 50%; font-size: 16px; }
+  .simple-card { padding: 12px; }
+  .simple-card strong { font-size: 1.15rem; }
+  .simple-table { font-size: 0.875rem; }
+  .simple-table th, .simple-table td { padding: 9px 4px; }
+}

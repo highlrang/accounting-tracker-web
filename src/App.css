@@ -1,6 +1,5 @@
 body {
-  font-family: 'Helvetica Neue', Arial, sans-serif;
-  background-color: #f4f7f6;
+  background-color: #f3f5f8;
   color: #333;
   line-height: 1.6;
   margin: 0;
@@ -94,7 +93,6 @@ main {
   cursor: pointer;
   transition: all 0.3s ease-in-out;
   font-weight: 600;
-  text-transform: uppercase;
 }
 
 .button-primary {
@@ -106,8 +104,7 @@ main {
 .button-primary:hover {
   background-color: #2980b9;
   border-color: #2980b9;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
 }
 
 .button-secondary {
@@ -119,8 +116,7 @@ main {
 .button-secondary:hover {
   background-color: #dadedf;
   border-color: #aeb5bb;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
 }
 
 .search-bar {
@@ -182,9 +178,8 @@ main {
 .settlement-table th {
   background-color: #eef4f8;
   color: #34495e;
-  font-weight: 700;
-  text-transform: uppercase;
-  font-size: 0.9rem;
+  font-weight: 600;
+  font-size: 0.85rem;
 }
 
 .settlement-table tbody tr:last-child td {
@@ -398,3 +393,1443 @@ input[type="month"]::-webkit-calendar-picker-indicator {
     border-bottom: none;
   }
 }.clickable-row { cursor: pointer; } .clickable-row:hover { background-color: #f5f5f5; }
+
+/* ========================================
+   입금 관리 및 거래처 관리 확장 스타일
+   ======================================== */
+
+
+/* ========================================
+   상단 메뉴
+   ======================================== */
+
+.app-header nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.app-header nav a {
+  white-space: nowrap;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.app-header nav a:hover {
+  color: #5dade2;
+}
+
+
+/* ========================================
+   수금 상태 (기존 .status-paid / .status-unpaid 유지, 신규 상태 추가)
+   ======================================== */
+
+.status-auto-matched {
+  color: #3498db;
+  font-weight: bold;
+}
+
+.status-partially-matched {
+  color: #f39c12;
+  font-weight: bold;
+}
+
+
+/* ========================================
+   공통 버튼
+   ======================================== */
+
+.button-danger {
+  padding: 0.6rem 1.4rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+  background-color: #e74c3c;
+  border: 1px solid #e74c3c;
+  transition: all 0.2s ease-in-out;
+}
+
+.button-danger:hover {
+  background-color: #c0392b;
+  border-color: #c0392b;
+}
+
+.button-primary:disabled,
+.button-secondary:disabled,
+.button-danger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.button-primary:disabled:hover {
+  background-color: #3498db;
+  border-color: #3498db;
+}
+
+.button-secondary:disabled:hover {
+  background-color: #ecf0f1;
+  border-color: #bdc3c7;
+}
+
+.button-danger:disabled:hover {
+  background-color: #e74c3c;
+  border-color: #e74c3c;
+}
+
+
+/* ========================================
+   검색 영역
+   ======================================== */
+
+.search-bar-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.search-bar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.search-bar-row .search-input,
+.search-bar-row .filter-select {
+  box-sizing: border-box;
+  margin-right: 0;
+}
+
+.search-bar-row .filter-select {
+  min-width: 130px;
+  max-width: 220px;
+}
+
+.search-bar-row .search-input[type="text"] {
+  min-width: 160px;
+  max-width: 300px;
+}
+
+
+/* ========================================
+   거래처 선택 및 입력 폼
+   ======================================== */
+
+.form-container .form-group select,
+.form-container .form-group textarea {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: #fff;
+  color: #333;
+}
+
+.form-container .form-group select:focus,
+.form-container .form-group textarea:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.15);
+}
+
+.form-container input:disabled,
+.form-container select:disabled,
+.form-container textarea:disabled {
+  background-color: #f3f4f6;
+  color: #777;
+  cursor: not-allowed;
+}
+
+.form-container .form-group textarea {
+  resize: vertical;
+}
+
+.form-container .form-content-scrollable {
+  min-height: 0;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+.form-container .form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+
+/* ========================================
+   테이블 공통
+   ======================================== */
+
+.settlement-table th,
+.settlement-table td {
+  padding: 1rem 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.settlement-table td small {
+  display: block;
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+.clickable-row {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.clickable-row:hover {
+  background-color: #f0f8ff;
+}
+
+
+/* ========================================
+   입금 관리 화면
+   ======================================== */
+
+.payment-page {
+  min-width: 0;
+}
+
+.payment-detail-info {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.payment-detail-info p {
+  margin: 6px 0;
+  font-size: 0.9rem;
+}
+
+.payment-detail-info strong {
+  color: #34495e;
+}
+
+.payment-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0 20px;
+}
+
+.payment-summary-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+.payment-summary-item span {
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.payment-summary-item strong {
+  color: #2c3e50;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.payment-match-item {
+  padding: 14px 0;
+}
+
+.payment-match-item p {
+  margin: 6px 0;
+}
+
+.payment-match-item button {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+.payment-match-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.payment-match-actions button {
+  flex: 1 1 auto;
+  white-space: nowrap;
+}
+
+
+/* ========================================
+   수동 매칭
+   ======================================== */
+
+.manual-match-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 8px;
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+}
+
+.manual-match-item:hover {
+  background-color: #f0f8ff;
+}
+
+.manual-match-item:has(input:checked) {
+  background-color: #eff6ff;
+}
+
+.manual-match-item input[type="checkbox"] {
+  flex-shrink: 0;
+}
+
+.manual-match-item input[type="checkbox"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.manual-match-item > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.manual-match-item > strong {
+  white-space: nowrap;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   거래처 관리 화면
+   ======================================== */
+
+.customer-page {
+  min-width: 0;
+}
+
+.customer-table td {
+  vertical-align: middle;
+}
+
+.customer-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.customer-actions button {
+  white-space: nowrap;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+
+/* ========================================
+   통계 화면
+   ======================================== */
+
+.statistics-summary-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.statistics-summary-card {
+  min-width: 0;
+  box-sizing: border-box;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.statistics-summary-card > div {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.statistics-summary-card h3 {
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.statistics-summary-card small {
+  font-size: 0.8rem;
+}
+
+.statistics-progress h3 {
+  margin-bottom: 12px;
+  color: #34495e;
+  font-size: 1rem;
+}
+
+.statistics-results {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+
+/* ========================================
+   모바일 반응형
+   ======================================== */
+
+@media (max-width: 768px) {
+
+  .app-header {
+    padding: 0 12px;
+  }
+
+  .app-header nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .app-header nav a {
+    flex: 1;
+    padding: 14px 4px;
+    font-size: 1rem;
+  }
+
+  main {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    margin-top: 12px;
+    margin-bottom: 12px;
+    box-sizing: border-box;
+    box-shadow: none;
+  }
+
+  .search-bar {
+    padding: 12px;
+    margin-bottom: 20px;
+    gap: 10px;
+  }
+
+  .search-bar-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .search-bar-row .search-input,
+  .search-bar-row .filter-select,
+  .search-bar-row .search-input[type="text"] {
+    flex: 1 1 0%;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 9px 8px;
+    box-sizing: border-box;
+    font-size: 16px;
+  }
+
+  .search-bar-actions {
+    display: flex;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .search-bar-actions .button-secondary {
+    flex: 1;
+  }
+
+  .search-bar-actions .search-button {
+    flex: 2;
+    width: auto;
+  }
+
+  .button-primary,
+  .button-secondary,
+  .button-danger {
+    padding: 9px 12px;
+    font-size: 0.85rem;
+  }
+
+  .settlement-table {
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .settlement-table tr {
+    box-sizing: border-box;
+    overflow: hidden;
+    background-color: #fff;
+  }
+
+  .settlement-table td {
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 12px;
+    box-sizing: border-box;
+  }
+
+  .settlement-table td::before {
+    flex-shrink: 0;
+    font-size: 0.85rem;
+    color: #64748b;
+  }
+
+  .settlement-table td[colspan] {
+    justify-content: center;
+  }
+
+  .settlement-table td[colspan]::before {
+    display: none;
+  }
+
+  .form-container .form-group input,
+  .form-container .form-group select,
+  .form-container .form-group textarea {
+    font-size: 16px;
+  }
+
+  .form-container .form-actions {
+    gap: 8px;
+  }
+
+  .payment-summary {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .payment-summary-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .payment-summary-item strong {
+    font-size: 1rem;
+    text-align: right;
+  }
+
+  .payment-detail-info {
+    padding: 12px;
+  }
+
+  .payment-match-actions {
+    gap: 6px;
+  }
+
+  .payment-match-actions button {
+    font-size: 0.8rem;
+    padding: 8px;
+  }
+
+  .manual-match-item {
+    gap: 8px;
+    padding: 10px 4px;
+  }
+
+  .manual-match-item > strong {
+    font-size: 0.85rem;
+  }
+
+  .customer-actions {
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  .customer-actions button {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  .statistics-results {
+    padding: 12px;
+    margin-top: 16px;
+  }
+
+  .statistics-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .statistics-summary-card {
+    padding: 12px !important;
+  }
+
+  .statistics-summary-card h3 {
+    font-size: 1rem;
+  }
+
+  .statistics-summary-card > div {
+    font-size: 0.8rem;
+  }
+
+  .statistics-progress {
+    margin-bottom: 16px;
+  }
+
+}
+
+
+/* ========================================
+   작은 모바일 화면
+   ======================================== */
+
+@media (max-width: 360px) {
+
+  main {
+    padding: 8px;
+  }
+
+  .app-header nav a {
+    font-size: 0.9rem;
+  }
+
+  .statistics-summary-card {
+    padding: 10px !important;
+  }
+
+  .statistics-summary-card h3 {
+    font-size: 0.9rem;
+  }
+
+  .payment-match-actions button {
+    flex: 1 1 100%;
+  }
+
+}
+
+/* ========================================
+   디자인 개선 (공통 유틸리티)
+   ======================================== */
+
+body {
+  color: #1f2937;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: #1e293b;
+  border-bottom: none;
+}
+
+.app-header nav a {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.app-header nav a.active {
+  color: #fff;
+  border-bottom-color: #60a5fa;
+}
+
+main {
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.search-bar {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  box-shadow: none;
+  margin-bottom: 1.5rem;
+}
+
+.search-input,
+.filter-select {
+  color: #1f2937;
+  border-color: #cbd5e1;
+}
+
+/* 테이블: 밀도를 높이고 금액은 오른쪽 정렬 */
+.settlement-table {
+  border: 1px solid #e2e8f0;
+  box-shadow: none;
+}
+
+.settlement-table th {
+  background-color: #f1f5f9;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.settlement-table th,
+.settlement-table td {
+  padding: 0.75rem 0.8rem;
+  vertical-align: middle;
+}
+
+.settlement-table tbody tr:nth-child(even) {
+  background-color: #fcfdfe;
+}
+
+.settlement-table tbody tr.clickable-row:hover {
+  background-color: #eff6ff;
+}
+
+.num {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.amount-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.amount-stack small {
+  margin: 0 !important;
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.text-muted {
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.text-danger {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+/* 상태 배지 */
+.pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.pill-success { background-color: #dcfce7; color: #15803d; }
+.pill-info    { background-color: #dbeafe; color: #1d4ed8; }
+.pill-warning { background-color: #fef3c7; color: #b45309; }
+.pill-danger  { background-color: #fee2e2; color: #b91c1c; }
+
+/* 안내 박스 */
+.notice {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin: 8px 0 12px;
+}
+
+.notice-warning {
+  background-color: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+}
+
+/* 금액 입력 (원 단위 고정) */
+.amount-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.amount-input input {
+  padding-right: 2.5rem !important;
+  text-align: right;
+  font-size: 1.15rem !important;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.amount-input-suffix {
+  position: absolute;
+  right: 12px;
+  color: #64748b;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .num {
+    text-align: right;
+  }
+
+  .amount-stack {
+    align-items: flex-end;
+  }
+
+  .app-header nav a {
+    font-size: 0.95rem;
+  }
+}
+
+/* ========================================
+   UI/UX 점검 반영 (2026-12)
+   ======================================== */
+
+/* ---------- 공통 ---------- */
+
+.mobile-only { display: none; }
+
+.list-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.button-link {
+  background: none;
+  border: none;
+  padding: 6px 8px;
+  color: #64748b;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.button-link:hover:not(:disabled) { color: #dc2626; }
+.button-link:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.empty-row td {
+  text-align: center !important;
+  padding: 2.5rem 1rem !important;
+  color: #94a3b8;
+}
+
+.clickable-row:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: -2px;
+}
+
+/* ---------- 검색 패널 ---------- */
+
+.search-panel-toggle { display: none; }
+
+/* ---------- 입금 등록 미리보기 ---------- */
+
+.preview-hint {
+  margin: 4px 0 0;
+  line-height: 1.5;
+}
+
+.preview-panel {
+  border: 1px solid #bfdbfe;
+  background-color: #f8fbff;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.preview-panel p { margin: 0; }
+
+.preview-panel-empty {
+  border-color: #fecaca;
+  background-color: #fff7f7;
+  color: #7f1d1d;
+}
+
+.preview-panel-empty p { color: #7f1d1d; font-size: 0.875rem; }
+
+.preview-header strong {
+  font-size: 0.9rem;
+  color: #1e3a8a;
+}
+
+.preview-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+.preview-option.is-selected {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 1px #3b82f6;
+}
+
+.preview-option input[type="radio"] {
+  margin-top: 3px;
+  accent-color: #2563eb;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.preview-option-none {
+  align-items: center;
+  color: #475569;
+  font-size: 0.875rem;
+}
+
+.preview-option-body { flex: 1; min-width: 0; }
+
+.preview-option-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 4px;
+}
+
+.preview-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.preview-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 0.875rem;
+  border-bottom: 1px dashed #e2e8f0;
+}
+
+.preview-items li > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preview-total {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 6px;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 입금 상세: 연결 작업 목록 ---------- */
+
+.match-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.match-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.match-row:last-child { border-bottom: none; }
+
+.match-row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.match-row-main .text-muted {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.payment-match-actions {
+  margin-top: 16px;
+}
+
+/* ---------- 모달: 제목·버튼 정리 ---------- */
+
+.form-container h2 {
+  font-size: 1.3rem !important;
+  text-align: left !important;
+  margin-bottom: 0.5rem !important;
+  padding-right: 2rem;
+}
+
+.form-container h3 {
+  font-size: 1rem;
+  margin: 1rem 0 0.25rem;
+  color: #334155;
+}
+
+.form-row {
+  border: none !important;
+  background: none !important;
+  padding: 0 !important;
+  gap: 14px !important;
+}
+
+.modal-content {
+  border-radius: 14px;
+  max-width: 640px;
+}
+
+/* ========================================
+   모바일 (≤ 768px)
+   ======================================== */
+@media (max-width: 768px) {
+
+  .mobile-only { display: inline; }
+
+  /* 하단 탭 내비게이션 */
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+
+  .app-header {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0 0 env(safe-area-inset-bottom);
+    box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.15);
+  }
+
+  .app-header nav { gap: 0; }
+
+  .app-header nav a {
+    padding: 0;
+    height: 60px;
+    line-height: 60px;
+    border-bottom: none;
+    border-top: 3px solid transparent;
+    font-size: 0.95rem;
+  }
+
+  .app-header nav a.active {
+    border-bottom: none;
+    border-top-color: #60a5fa;
+  }
+
+  main {
+    margin: 0;
+    border-radius: 0;
+    padding: 12px 12px 16px;
+  }
+
+  /* 검색 조건 접기 */
+  .search-panel {
+    margin-bottom: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background-color: #f8fafc;
+  }
+
+  .search-panel-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+    background: none;
+    border: none;
+    color: #334155;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-align: left;
+  }
+
+  .search-panel-summary {
+    flex: 1;
+    min-width: 0;
+    color: #64748b;
+    font-weight: 400;
+    font-size: 0.85rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .search-panel-chevron { transition: transform 0.2s; }
+  .search-panel.is-open .search-panel-chevron { transform: rotate(180deg); }
+
+  .search-panel .search-bar {
+    display: none;
+    margin: 0;
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    border-radius: 0 0 10px 10px;
+  }
+
+  .search-panel.is-open .search-bar { display: flex; }
+
+  /* 등록 버튼: 하단 탭 위에 떠 있는 버튼 */
+  .fab-on-mobile {
+    position: fixed;
+    right: 16px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    z-index: 90;
+    border-radius: 999px !important;
+    padding: 14px 20px !important;
+    font-size: 0.95rem !important;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+  }
+
+  /* 카드형 목록 공통 */
+  .table-cards td::before { display: none !important; content: none !important; }
+
+  .table-cards tbody tr {
+    display: grid !important;
+    column-gap: 12px;
+    row-gap: 4px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background-color: #fff !important;
+  }
+
+  .table-cards tbody td {
+    display: block !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    border: none !important;
+    text-align: left !important;
+    width: auto !important;
+  }
+
+  .table-cards tbody td.num { text-align: right !important; }
+
+  .table-cards .is-empty { display: none !important; }
+
+  .table-cards .empty-row { display: block !important; border: none; }
+
+  .table-cards .c-date { grid-area: date; font-weight: 600; color: #0f172a; }
+  .table-cards .c-status { grid-area: status; justify-self: end; text-align: right !important; }
+  .table-cards .c-customer { grid-area: customer; color: #475569; font-size: 0.875rem; }
+  .table-cards .c-amount { grid-area: amount; align-self: center; }
+
+  /* 정산 카드 */
+  .table-settlement tbody tr {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "date status"
+      "route amount"
+      "customer amount"
+      "notes notes";
+  }
+
+  .table-settlement .c-route {
+    grid-area: route;
+    font-size: 0.95rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .table-settlement .c-notes {
+    grid-area: notes;
+    color: #64748b;
+    font-size: 0.8rem;
+  }
+
+  .table-settlement .c-amount strong { font-size: 1rem; }
+
+  /* 입금 카드 */
+  .table-payment tbody tr {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "date status"
+      "customer amount"
+      "count unmatched";
+  }
+
+  .table-payment .c-matched { display: none !important; }
+  .table-payment .c-amount strong { font-size: 1.05rem; }
+  .table-payment .c-count { grid-area: count; text-align: left !important; color: #64748b; font-size: 0.8rem; }
+  .table-payment .c-unmatched { grid-area: unmatched; font-size: 0.85rem; }
+
+  /* 모달: 아래에서 올라오는 시트 */
+  .modal-overlay { align-items: flex-end !important; }
+
+  .modal-content {
+    width: 100% !important;
+    max-width: none !important;
+    max-height: 92vh !important;
+    border-radius: 16px 16px 0 0 !important;
+    padding: 16px 16px calc(12px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .modal-content .form-actions {
+    position: sticky;
+    bottom: calc(-12px - env(safe-area-inset-bottom));
+    margin: 12px -16px 0 !important;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background-color: #fff;
+    border-top: 1px solid #e2e8f0;
+    z-index: 1;
+  }
+
+  .modal-content .form-actions button { min-height: 44px; }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 16px !important;   /* iOS 확대 방지 */
+    padding: 10px 12px !important;
+  }
+
+  .match-row { padding: 10px; gap: 8px; }
+
+  .payment-match-actions button { min-height: 44px; }
+
+  .toast-stack { bottom: calc(140px + env(safe-area-inset-bottom)); }
+}
+
+/* 세부 보정 */
+.form-group .amount-input input { padding-right: 2.5rem !important; }
+
+@media (max-width: 768px) {
+  .table-payment tbody td.c-count { text-align: left !important; }
+  .settlement-table td[data-label="순번"] { display: none !important; }
+}
+
+@media (max-width: 768px) {
+  /* 떠 있는 등록 버튼에 마지막 카드가 가리지 않도록 */
+  main { padding-bottom: 88px !important; }
+}
+
+/* ---------- 메뉴: 상단 바 / 거래처 관리 ---------- */
+
+.top-bar { display: none; }
+
+.app-header nav .nav-settings {
+  margin-left: auto;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+.app-header nav .nav-settings.active { color: #fff; }
+
+.customer-inline-add { display: flex; gap: 6px; }
+.customer-inline-add input { flex: 1; min-width: 0; }
+.customer-inline-add button { white-space: nowrap; padding: 0.5rem 0.9rem; }
+
+
+
+
+@media (max-width: 768px) {
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 95;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 48px;
+    padding: 0 14px;
+    background-color: #fff;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .top-bar strong { font-size: 1.05rem; color: #0f172a; }
+
+  .top-bar-link {
+    color: #475569;
+    font-size: 0.85rem;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background-color: #f1f5f9;
+  }
+
+  .top-bar-link.active { background-color: #dbeafe; color: #1d4ed8; }
+
+  .app-header nav .nav-settings { display: none; }
+}
+
+.paid-toggle {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 500 !important;
+  cursor: pointer;
+}
+
+.paid-toggle input { margin-top: 2px; }
+.paid-toggle small { display: block; font-weight: 400; }
+
+/* ---------- 페이지 이동 ---------- */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin: 20px 0 8px;
+  flex-wrap: wrap;
+}
+
+.pagination button {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #334155;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pagination button:hover:not(:disabled):not(.is-current) { border-color: #93c5fd; background-color: #eff6ff; color: #1d4ed8; }
+/* 선택된 번호는 hover·focus·비활성 상태에서도 파란 배경 + 흰 글자 유지 */
+.pagination button.is-current,
+.pagination button.is-current:hover,
+.pagination button.is-current:focus,
+.pagination button.is-current:disabled {
+  background-color: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #fff !important;
+  font-weight: 700;
+  opacity: 1;
+}
+.pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+@media (max-width: 768px) {
+  .pagination button { min-width: 40px; height: 40px; }
+}
+
+/* 페이지 이동 후 포커스를 받은 목록 시작 요소는 테두리를 그리지 않음 */
+.list-toolbar:focus, .settlement-table:focus { outline: none; }
+
+.notice-with-action { display: flex; align-items: center; gap: 12px; }
+.notice-with-action span { flex: 1; }
+.notice-with-action button { white-space: nowrap; padding: 8px 14px; }
+@media (max-width: 768px) {
+  .notice-with-action { flex-direction: column; align-items: stretch; }
+}
+
+.rematch-all { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 0.85rem; }
+.rematch-all .button-link { color: #2563eb; padding: 4px; }
+
+.notice-info { background-color: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+
+.pagination-total { width: 100%; text-align: center; font-size: 0.75rem; color: #94a3b8; }
+@media (min-width: 481px) {
+  .pagination-total { width: auto; margin-left: 8px; }
+}
+@media (max-width: 480px) {
+  .pagination { gap: 6px; }
+  .pagination button { min-width: 38px; height: 38px; }
+}
+
+/* ========================================
+   모바일 최적화 (2차)
+   ======================================== */
+
+/* 운행 추가·수정 폼: 날짜/시간, 출발지/도착지를 나란히, 금액을 위로 */
+.form-row:has(#itemDate) {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 10px !important;
+}
+.form-row:has(#itemDate) > .form-group { grid-column: 1 / -1; }
+.form-row:has(#itemDate) > .form-group:has(#itemDate) { grid-column: 1; order: 1; }
+.form-row:has(#itemDate) > .form-group:has(#itemTime) { grid-column: 2; order: 2; }
+.form-row:has(#itemDate) > .form-group:has(#customerId) { order: 3; }
+.form-row:has(#itemDate) > .form-group:has(#origin) { grid-column: 1; order: 4; }
+.form-row:has(#itemDate) > .form-group:has(#destination) { grid-column: 2; order: 5; }
+.form-row:has(#itemDate) > .form-group:has(#amount) { order: 6; }
+.form-row:has(#itemDate) > .form-group:has(#notes) { order: 7; }
+.form-row:has(#itemDate) > .form-group { order: 8; }
+.form-row:has(#itemDate) #amount { font-size: 1.15rem !important; font-weight: 600; text-align: right; }
+
+@media (max-width: 768px) {
+
+  /* 떠 있는 등록 버튼: 동그란 + 버튼으로 줄여 카드를 덜 가림 */
+  .fab-on-mobile {
+    width: 56px;
+    height: 56px;
+    padding: 0 !important;
+    font-size: 1.6rem !important;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .fab-on-mobile .fab-label { display: none; }
+
+  /* 입금 상세: 정보·금액 요약을 촘촘하게 */
+  .payment-detail-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 10px;
+    padding: 10px 12px;
+  }
+  .payment-detail-info p { margin: 0; font-size: 0.85rem; }
+  .payment-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    margin: 10px 0 14px !important;
+  }
+  .payment-summary-item {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 2px !important;
+    padding: 8px !important;
+  }
+  .payment-summary-item span { font-size: 0.7rem; }
+  .payment-summary-item strong { font-size: 0.85rem !important; text-align: left !important; }
+
+  /* 거래처 목록: 이름·비고·버튼만 담은 카드 */
+  .customer-table tbody tr {
+    display: grid !important;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background-color: #fff;
+  }
+  .customer-table tbody td {
+    display: block !important;
+    border: none !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    text-align: left !important;
+  }
+  .customer-table tbody td::before { display: none !important; }
+  .customer-table td[data-label="등록일"],
+  .customer-table td[data-label="순번"] { display: none !important; }
+  .customer-table td[data-label="거래처명"] { grid-column: 1; font-size: 1rem; }
+  .customer-table td[data-label="비고"] { grid-column: 1; color: #64748b; font-size: 0.8rem; }
+  .customer-table td[data-label="관리"] { grid-column: 2; grid-row: 1 / span 2; }
+  .customer-table .customer-actions { justify-content: flex-end; }
+
+  /* 운행 폼 날짜·시간 칸이 좁을 때 */
+  .form-row:has(#itemDate) { gap: 10px 8px !important; }
+}

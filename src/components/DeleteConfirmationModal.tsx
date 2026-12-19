@@ -15,10 +15,10 @@ const DeleteConfirmationModal: React.FC<DeleteConfirmationModalProps> = ({ isOpe
         <h2>항목 삭제</h2>
         <p>이 항목을 정말로 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.</p>
         <div className="form-actions">
-          <button className="button-secondary" onClick={onClose}>
+          <button type="button" className="button-secondary" onClick={onClose}>
             취소
           </button>
-          <button className="button-primary" onClick={onConfirm}>
+          <button type="button" className="button-danger" onClick={onConfirm}>
             삭제
           </button>
         </div>

@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "start": "vite --mode lo",
+    "start": "vite",
     "dev": "vite --mode development",
     "build": "npm run typecheck && vite build",
     "lint": "eslint .",

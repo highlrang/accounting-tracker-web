@@ -1,171 +1,538 @@
-import { Settlement } from './types';
 
-// Container builds use the same-origin Nginx proxy. Only Vite dev uses a local URL.
-const BASE_URL = import.meta.env.DEV ? (import.meta.env.VITE_API_BASE_URL || '') : '';
-const webVersion = import.meta.env.VITE_APP_VERSION;
+import type {
+  Settlement,
+  SettlementSearchRequest,
+  Customer,
+  CustomerRequest,
+  Payment,
+  PaymentRequest,
+  PaymentSearchRequest,
+  PaymentDetail,
+  PaymentMatchPreviewRequest,
+  PaymentMatchPreviewResponse,
+  ManualPaymentMatchRequest,
+  PageResponse,
+  ReceivablesResponse,
+  MonthlyIncomeResponse,
+  DepositDiffResponse,
+} from './types';
 
-function apiFetch(url: string, init?: RequestInit) {
-  const headers = new Headers(init?.headers);
-  if (webVersion) headers.set('X-App-Version', webVersion);
-  return fetch(url, { ...init, headers });
-}
+const BASE_URL = import.meta.env.DEV
+  ? import.meta.env.VITE_API_BASE_URL || ''
+  : '';
 
-interface FetchSettlementsParams {
-  page?: number;
-  size?: number;
-  startDate?: string;
-  endDate?: string;
-  keyword?: string;
-  isPaid?: boolean;
-}
 
-interface FetchSettlementsResult {
-  settlements: Settlement[];
-  totalCount: number;
-}
+// ========================================
+// 공통 API 요청
+// ========================================
 
-export const fetchSettlements = async ({
-  page = 0,
-  size = 20,
-  startDate,
-  endDate,
-  keyword,
-  isPaid,
-}: FetchSettlementsParams): Promise<FetchSettlementsResult> => {
-  const params = new URLSearchParams();
-  params.append('page', page.toString());
-  params.append('size', size.toString());
-  params.append('sort', 'itemDate,DESC');
-  params.append('sort', 'createdAt,DESC');
+async function apiFetch(
+  path: string,
+  options: RequestInit = {}
+): Promise<Response> {
 
-  if (startDate) {
-    params.append('startDate', startDate);
-  }
-  if (endDate) {
-    params.append('endDate', endDate);
-  }
-  if (keyword) {
-    params.append('keyword', keyword);
-  }
-  if (isPaid !== null && isPaid !== undefined) {
-    params.append('isPaid', String(isPaid));
-  }
+  const headers = new Headers(options.headers);
 
-  const response = await apiFetch(`${BASE_URL}/api/account-items?${params.toString()}`);
-  if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
-  }
-  const data = await response.json();
+  headers.set('Content-Type', 'application/json');
 
-  const settlements: Settlement[] = data.content.map((item: any) => ({
-    id: item.id,
-    itemDate: item.itemDate,
-    origin: item.origin,
-    destination: item.destination,
-    notes: item.notes,
-    amount: item.amount,
-    isPaid: item.isPaid,
-    createdAt: item.createdAt,
-  }));
+  headers.set(
+    'X-App-Version',
+    import.meta.env.VITE_APP_VERSION || '1.0.0'
+  );
 
-  return { settlements, totalCount: data.totalElements };
-};
-
-export const addSettlements = async (newSettlementItems: Omit<Settlement, 'id' | 'isDeleted'>[]): Promise<Settlement[]> => {
-  const results: Settlement[] = [];
-  for (const item of newSettlementItems) {
-    const response = await apiFetch(`${BASE_URL}/api/account-items`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        itemDate: item.itemDate,
-        origin: item.origin,
-        destination: item.destination,
-        notes: item.notes,
-        amount: item.amount,
-        isPaid: item.isPaid,
-      }),
-    });
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-    const addedItem = await response.json();
-    results.push({
-      id: addedItem.id,
-      itemDate: addedItem.itemDate,
-      origin: addedItem.origin,
-      destination: addedItem.destination,
-      notes: addedItem.notes,
-      amount: addedItem.amount,
-      isPaid: addedItem.isPaid,
-    });
-  }
-  return results;
-};
-
-export const updateSettlement = async (updatedSettlement: Settlement): Promise<Settlement> => {
-  const response = await apiFetch(`${BASE_URL}/api/account-items/${updatedSettlement.id}`, {
-    method: 'PUT',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      itemDate: updatedSettlement.itemDate,
-      origin: updatedSettlement.origin,
-      destination: updatedSettlement.destination,
-      notes: updatedSettlement.notes,
-      amount: updatedSettlement.amount,
-      isPaid: updatedSettlement.isPaid,
-    }),
+  const response = await fetch(`${BASE_URL}${path}`, {
+    ...options,
+    headers,
   });
+
   if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
+
+    let message = `API 요청 실패 (${response.status})`;
+
+    try {
+      const error = await response.json();
+      message = error.message || error.error || message;
+    } catch {
+      // JSON 응답이 아닌 경우 기본 메시지 사용
+    }
+
+    throw new Error(message);
   }
-  const data = await response.json();
+
+  return response;
+}
+
+
+function buildQuery(params: object): string {
+
+  const query = new URLSearchParams();
+
+  Object.entries(params).forEach(([key, value]) => {
+
+    if (
+      value !== undefined &&
+      value !== null &&
+      value !== ''
+    ) {
+      query.append(key, String(value));
+    }
+  });
+
+  const result = query.toString();
+
+  return result ? `?${result}` : '';
+}
+
+
+// ========================================
+// 작업 내역 API
+// ========================================
+
+export async function fetchSettlements(
+  params: SettlementSearchRequest = {}
+): Promise<PageResponse<Settlement>> {
+
+  const response = await apiFetch(
+    `/api/account-items${buildQuery(params)}`
+  );
+
+  return response.json();
+}
+
+
+export async function fetchSettlement(
+  id: number
+): Promise<Settlement> {
+
+  const response = await apiFetch(
+    `/api/account-items/${id}`
+  );
+
+  return response.json();
+}
+
+
+function toSettlementRequest(
+  settlement: Omit<Settlement, 'id'>
+) {
+
   return {
-    id: data.id,
-    itemDate: data.itemDate,
-    origin: data.origin,
-    destination: data.destination,
-    notes: data.notes,
-    amount: data.amount,
-    isPaid: data.isPaid,
+    itemDate: settlement.itemDate,
+    itemTime: settlement.itemTime
+      ? (settlement.itemTime.length === 5
+          ? `${settlement.itemTime}:00`
+          : settlement.itemTime)
+      : null,
+    origin: settlement.origin,
+    destination: settlement.destination,
+    amount: settlement.amount,
+    isPaid: settlement.isPaid,
+    notes: settlement.notes ?? null,
+    customerId: settlement.customerId ?? null,
   };
-};
+}
 
-export const updateSettlementsStatus = async (ids: number[], isPaidStatus: boolean): Promise<number[]> => {
-  const results: number[] = [];
-  for (const id of ids) {
-    const currentSettlementResponse = await apiFetch(`${BASE_URL}/api/account-items/${id}`);
-    if (!currentSettlementResponse.ok) {
-      console.error(`Failed to fetch settlement with id ${id}. Status: ${currentSettlementResponse.status}`);
-      continue;
+
+export async function addSettlement(
+  settlement: Omit<Settlement, 'id'>
+): Promise<Settlement> {
+
+  const response = await apiFetch(
+    '/api/account-items',
+    {
+      method: 'POST',
+      body: JSON.stringify(
+        toSettlementRequest(settlement)
+      ),
     }
-    const currentSettlementData = await currentSettlementResponse.json();
+  );
 
-    const updatedSettlement: Settlement = {
-      id: currentSettlementData.id,
-      itemDate: currentSettlementData.itemDate,
-      origin: currentSettlementData.origin,
-      destination: currentSettlementData.destination,
-      notes: currentSettlementData.notes,
-      amount: currentSettlementData.amount,
-      isPaid: isPaidStatus,
-    };
+  return response.json();
+}
 
-    await updateSettlement(updatedSettlement);
-    results.push(id);
+
+export async function addSettlements(
+  settlements: Omit<Settlement, 'id'>[]
+): Promise<Settlement[]> {
+
+  const results: Settlement[] = [];
+
+  for (const settlement of settlements) {
+    results.push(
+      await addSettlement(settlement)
+    );
   }
+
   return results;
-};
+}
 
-export const deleteSettlement = async (id: number): Promise<void> => {
-  const response = await apiFetch(`${BASE_URL}/api/account-items/${id}`, {
-    method: 'DELETE',
-  });
-  if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
+
+export async function updateSettlement(
+  id: number,
+  settlement: Omit<Settlement, 'id'>
+): Promise<Settlement> {
+
+  const response = await apiFetch(
+    `/api/account-items/${id}`,
+    {
+      method: 'PUT',
+      body: JSON.stringify(
+        toSettlementRequest(settlement)
+      ),
+    }
+  );
+
+  return response.json();
+}
+
+
+export async function updateSettlementsStatus(
+  ids: number[],
+  isPaid: boolean
+): Promise<void> {
+
+  for (const id of ids) {
+
+    const settlement = await fetchSettlement(id);
+
+    await updateSettlement(id, {
+      ...settlement,
+      isPaid,
+    });
   }
-};
+}
+
+
+export async function deleteSettlement(
+  id: number
+): Promise<void> {
+
+  await apiFetch(
+    `/api/account-items/${id}`,
+    {
+      method: 'DELETE',
+    }
+  );
+}
+
+
+export async function deleteSettlements(
+  ids: number[]
+): Promise<void> {
+
+  for (const id of ids) {
+    await deleteSettlement(id);
+  }
+}
+
+
+// ========================================
+// 거래처 API
+// ========================================
+
+export async function fetchCustomers(
+  keyword?: string
+): Promise<Customer[]> {
+
+  const response = await apiFetch(
+    `/api/customers${buildQuery({ keyword })}`
+  );
+
+  return response.json();
+}
+
+
+export async function fetchCustomer(
+  id: number
+): Promise<Customer> {
+
+  const response = await apiFetch(
+    `/api/customers/${id}`
+  );
+
+  return response.json();
+}
+
+
+export async function addCustomer(
+  request: CustomerRequest
+): Promise<Customer> {
+
+  const response = await apiFetch(
+    '/api/customers',
+    {
+      method: 'POST',
+      body: JSON.stringify(request),
+    }
+  );
+
+  return response.json();
+}
+
+
+export async function updateCustomer(
+  id: number,
+  request: CustomerRequest
+): Promise<Customer> {
+
+  const response = await apiFetch(
+    `/api/customers/${id}`,
+    {
+      method: 'PUT',
+      body: JSON.stringify(request),
+    }
+  );
+
+  return response.json();
+}
+
+
+export async function deleteCustomer(
+  id: number
+): Promise<void> {
+
+  await apiFetch(
+    `/api/customers/${id}`,
+    {
+      method: 'DELETE',
+    }
+  );
+}
+
+
+// ========================================
+// 입금 내역 API
+// ========================================
+
+export async function fetchPayments(
+  params: PaymentSearchRequest = {}
+): Promise<PageResponse<Payment>> {
+
+  const response = await apiFetch(
+    `/api/payments${buildQuery(params)}`
+  );
+
+  return response.json();
+}
+
+
+export async function fetchPayment(
+  id: number
+): Promise<PaymentDetail> {
+
+  const response = await apiFetch(
+    `/api/payments/${id}`
+  );
+
+  return response.json();
+}
+
+
+export async function fetchPaymentMatchPreview(
+  request: PaymentMatchPreviewRequest,
+  signal?: AbortSignal
+): Promise<PaymentMatchPreviewResponse> {
+
+  const response = await apiFetch(
+    '/api/payments/match-preview',
+    {
+      method: 'POST',
+      body: JSON.stringify(request),
+      signal,
+    }
+  );
+
+  return response.json();
+}
+
+
+export async function addPayment(
+  request: PaymentRequest
+): Promise<Payment> {
+
+  const response = await apiFetch(
+    '/api/payments',
+    {
+      method: 'POST',
+      body: JSON.stringify(request),
+    }
+  );
+
+  return response.json();
+}
+
+
+export async function updatePayment(
+  id: number,
+  request: PaymentRequest
+): Promise<Payment> {
+
+  const response = await apiFetch(
+    `/api/payments/${id}`,
+    {
+      method: 'PUT',
+      body: JSON.stringify(request),
+    }
+  );
+
+  return response.json();
+}
+
+
+export async function deletePayment(
+  id: number
+): Promise<void> {
+
+  await apiFetch(
+    `/api/payments/${id}`,
+    {
+      method: 'DELETE',
+    }
+  );
+}
+
+
+// ========================================
+// 입금 매칭 API
+// ========================================
+
+export async function autoMatchPayment(
+  id: number
+): Promise<Payment> {
+
+  const response = await apiFetch(
+    `/api/payments/${id}/auto-match`,
+    {
+      method: 'POST',
+    }
+  );
+
+  return response.json();
+}
+
+
+export async function manualMatchPayment(
+  id: number,
+  accountItemIds: number[]
+): Promise<Payment> {
+
+  const request: ManualPaymentMatchRequest = {
+    accountItemIds,
+  };
+
+  const response = await apiFetch(
+    `/api/payments/${id}/manual-match`,
+    {
+      method: 'POST',
+      body: JSON.stringify(request),
+    }
+  );
+
+  return response.json();
+}
+
+
+// 자동 매칭 "검토 필요" 해제
+export async function resolveAmbiguousMatches(
+  id: number
+): Promise<Payment> {
+
+  const response = await apiFetch(
+    `/api/payments/${id}/matches/resolve`,
+    { method: 'POST' }
+  );
+
+  return response.json();
+}
+
+
+export async function unmatchPayment(
+  id: number
+): Promise<Payment> {
+
+  const response = await apiFetch(
+    `/api/payments/${id}/matches`,
+    {
+      method: 'DELETE',
+    }
+  );
+
+  return response.json();
+}
+
+
+export async function unmatchAccountItem(
+  paymentId: number,
+  accountItemId: number
+): Promise<Payment> {
+
+  const response = await apiFetch(
+    `/api/payments/${paymentId}/matches/${accountItemId}`,
+    {
+      method: 'DELETE',
+    }
+  );
+
+  return response.json();
+}
+
+
+// 거래처 자동 매칭 다시 하기
+// unmatched: 가장 이른 미매칭 입금부터 / all: 전체
+// 반환: 다시 맞춘 시작 날짜 (null 이면 미매칭 입금이 없어 할 일이 없었음)
+export async function autoMatchCustomerPayments(
+  customerId: number,
+  scope: 'unmatched' | 'all' = 'unmatched'
+): Promise<string | null> {
+
+  const response = await apiFetch(
+    `/api/payments/customers/${customerId}/auto-match?scope=${scope}`,
+    {
+      method: 'POST',
+    }
+  );
+
+  const body = await response.json();
+
+  return body.fromDate ?? null;
+}
+
+
+// ========================================
+// 통계 API
+// ========================================
+
+export async function fetchReceivables(
+  params: { customerId?: number; asOf?: string } = {}
+): Promise<ReceivablesResponse> {
+
+  const response = await apiFetch(
+    `/api/statistics/receivables${buildQuery(params)}`
+  );
+
+  return response.json();
+}
+
+
+export async function fetchMonthlyIncome(
+  params: { from: string; to: string; customerId?: number }
+): Promise<MonthlyIncomeResponse> {
+
+  const response = await apiFetch(
+    `/api/statistics/monthly-income${buildQuery(params)}`
+  );
+
+  return response.json();
+}
+
+
+export async function fetchDepositDiffs(
+  params: { startDate: string; endDate: string; customerId?: number }
+): Promise<DepositDiffResponse> {
+
+  const response = await apiFetch(
+    `/api/statistics/deposit-diffs${buildQuery(params)}`
+  );
+
+  return response.json();
+}
