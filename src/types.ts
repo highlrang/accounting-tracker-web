@@ -109,6 +109,21 @@ export interface MonthlyIncomeResponse {
   total: MonthlyIncomeRow;
 }
 
+// 월별 나간 돈 (지출·대출 상환)
+export interface MonthlyOutgoRow {
+  month: string;
+  expenseAmount: number;
+  interestAmount: number;
+  principalAmount: number;
+  // 원금·이자를 아직 나누지 않은 상환 (합계에 들어가지 않음)
+  reviewCount: number;
+  reviewAmount: number;
+}
+
+export interface MonthlyOutgoResponse {
+  rows: MonthlyOutgoRow[];
+}
+
 export type DepositDiffFlag =
   | 'NORMAL'
   | 'LESS'
@@ -298,3 +313,111 @@ export const AMBIGUOUS_MATCH_MESSAGE =
 export const formatItemTime = (
   time?: string | null
 ): string => (time ? time.substring(0, 5) : '');
+
+// ========================================
+// 지출
+// ========================================
+
+export type ExpenseCategory =
+  | 'FUEL'
+  | 'TOLL'
+  | 'MAINTENANCE'
+  | 'INSURANCE'
+  | 'MEAL'
+  | 'ETC';
+
+export const EXPENSE_CATEGORY_LABELS: Record<ExpenseCategory, string> = {
+  FUEL: '주유',
+  TOLL: '통행료',
+  MAINTENANCE: '정비·수리',
+  INSURANCE: '보험',
+  MEAL: '식비',
+  ETC: '기타'
+};
+
+export const EXPENSE_CATEGORIES = Object.keys(
+  EXPENSE_CATEGORY_LABELS
+) as ExpenseCategory[];
+
+export interface Expense {
+  id: number;
+  expenseDate: string;
+  category: ExpenseCategory;
+  amount: number;
+  memo: string | null;
+  createdAt: string;
+  updatedAt: string | null;
+}
+
+export interface ExpenseRequest {
+  expenseDate: string;
+  category: ExpenseCategory;
+  amount: number;
+  memo?: string | null;
+}
+
+export interface ExpenseSummary {
+  yearMonth: string;
+  totalAmount: number;
+  count: number;
+  byCategory: { category: ExpenseCategory; amount: number; count: number }[];
+}
+
+// ========================================
+// 대출
+// ========================================
+
+export interface Loan {
+  id: number;
+  name: string;
+  lender: string | null;
+  principalAmount: number;
+  interestRate: number | null;
+  monthlyPayment: number | null;
+  startDate: string | null;
+  maturityDate: string | null;
+  memo: string | null;
+  totalRepaid: number;
+  repaidPrincipal: number;
+  remainingPrincipal: number;
+  totalInterest: number;
+  repaymentCount: number;
+  needsReviewCount: number;
+  lastRepaymentDate: string | null;
+  createdAt: string;
+}
+
+export interface LoanRequest {
+  name: string;
+  lender?: string | null;
+  principalAmount: number;
+  interestRate?: number | null;
+  monthlyPayment?: number | null;
+  startDate?: string | null;
+  maturityDate?: string | null;
+  memo?: string | null;
+}
+
+export interface LoanRepayment {
+  id: number;
+  loanId: number;
+  repaymentDate: string;
+  amount: number;
+  principalAmount: number | null;
+  interestAmount: number | null;
+  needsReview: boolean;
+  memo: string | null;
+}
+
+export interface LoanRepaymentRequest {
+  repaymentDate: string;
+  amount: number;
+  principalAmount?: number | null;
+  interestAmount?: number | null;
+  memo?: string | null;
+}
+
+export interface LoanDetail {
+  loan: Loan;
+  repayments: LoanRepayment[];
+}

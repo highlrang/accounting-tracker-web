@@ -32,6 +32,7 @@ import AmbiguousBadge from '../components/AmbiguousBadge';
 
 import Modal from '../components/Modal';
 import SearchPanel from '../components/SearchPanel';
+import ReceivableSummary from '../components/ReceivableSummary';
 import Pagination from '../components/Pagination';
 import AddSettlementForm from '../components/AddSettlementForm';
 import UpdateSettlementForm from '../components/UpdateSettlementForm';
@@ -522,6 +523,8 @@ function SettlementPage() {
   return (
 
     <div>
+
+      <ReceivableSummary refreshKey={data} />
 
       <SearchPanel summary={[filters.startDate && filters.endDate ? `${filters.startDate.slice(2)} ~ ${filters.endDate.slice(2)}` : filters.startDate || filters.endDate ? '기간 일부' : '전체 기간', filters.customerId && (customers.find(c => String(c.id) === filters.customerId)?.name ?? '거래처'), filters.paymentStatus && PAYMENT_STATUS_LABELS[filters.paymentStatus], filters.keyword].filter(Boolean).join(' · ')}>
 

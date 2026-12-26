@@ -14,7 +14,17 @@ import type {
   PageResponse,
   ReceivablesResponse,
   MonthlyIncomeResponse,
+  MonthlyOutgoResponse,
   DepositDiffResponse,
+  Expense,
+  ExpenseRequest,
+  ExpenseSummary,
+  ExpenseCategory,
+  Loan,
+  LoanRequest,
+  LoanDetail,
+  LoanRepayment,
+  LoanRepaymentRequest,
 } from './types';
 
 const BASE_URL = import.meta.env.DEV
@@ -526,6 +536,18 @@ export async function fetchMonthlyIncome(
 }
 
 
+export async function fetchMonthlyOutgo(
+  params: { from: string; to: string }
+): Promise<MonthlyOutgoResponse> {
+
+  const response = await apiFetch(
+    `/api/statistics/monthly-outgo${buildQuery(params)}`
+  );
+
+  return response.json();
+}
+
+
 export async function fetchDepositDiffs(
   params: { startDate: string; endDate: string; customerId?: number }
 ): Promise<DepositDiffResponse> {
@@ -535,4 +557,98 @@ export async function fetchDepositDiffs(
   );
 
   return response.json();
+}
+
+
+// ========================================
+// 지출 API
+// ========================================
+
+const json = (method: string, body?: unknown): RequestInit => ({
+  method,
+  body: body === undefined ? undefined : JSON.stringify(body),
+});
+
+export async function fetchExpenses(
+  params: { yearMonth: string; category?: ExpenseCategory; page?: number; size?: number }
+): Promise<PageResponse<Expense>> {
+  const response = await apiFetch(`/api/expenses${buildQuery(params)}`);
+  return response.json();
+}
+
+export async function fetchExpenseSummary(
+  yearMonth: string
+): Promise<ExpenseSummary> {
+  const response = await apiFetch(`/api/expenses/summary${buildQuery({ yearMonth })}`);
+  return response.json();
+}
+
+export async function addExpense(request: ExpenseRequest): Promise<Expense> {
+  const response = await apiFetch('/api/expenses', json('POST', request));
+  return response.json();
+}
+
+export async function updateExpense(id: number, request: ExpenseRequest): Promise<Expense> {
+  const response = await apiFetch(`/api/expenses/${id}`, json('PUT', request));
+  return response.json();
+}
+
+export async function deleteExpense(id: number): Promise<void> {
+  await apiFetch(`/api/expenses/${id}`, json('DELETE'));
+}
+
+
+// ========================================
+// 대출 API
+// ========================================
+
+export async function fetchLoans(): Promise<Loan[]> {
+  const response = await apiFetch('/api/loans');
+  return response.json();
+}
+
+export async function fetchLoan(id: number): Promise<LoanDetail> {
+  const response = await apiFetch(`/api/loans/${id}`);
+  return response.json();
+}
+
+export async function addLoan(request: LoanRequest): Promise<Loan> {
+  const response = await apiFetch('/api/loans', json('POST', request));
+  return response.json();
+}
+
+export async function updateLoan(id: number, request: LoanRequest): Promise<Loan> {
+  const response = await apiFetch(`/api/loans/${id}`, json('PUT', request));
+  return response.json();
+}
+
+export async function deleteLoan(id: number): Promise<void> {
+  await apiFetch(`/api/loans/${id}`, json('DELETE'));
+}
+
+export async function addLoanRepayment(
+  loanId: number,
+  request: LoanRepaymentRequest
+): Promise<LoanRepayment> {
+  const response = await apiFetch(`/api/loans/${loanId}/repayments`, json('POST', request));
+  return response.json();
+}
+
+export async function updateLoanRepayment(
+  loanId: number,
+  repaymentId: number,
+  request: LoanRepaymentRequest
+): Promise<LoanRepayment> {
+  const response = await apiFetch(
+    `/api/loans/${loanId}/repayments/${repaymentId}`,
+    json('PUT', request)
+  );
+  return response.json();
+}
+
+export async function deleteLoanRepayment(
+  loanId: number,
+  repaymentId: number
+): Promise<void> {
+  await apiFetch(`/api/loans/${loanId}/repayments/${repaymentId}`, json('DELETE'));
 }

@@ -6,6 +6,9 @@ import SettlementPage from './pages/SettlementPage';
 import PaymentPage from './pages/PaymentPage';
 import CustomerPage from './pages/CustomerPage';
 import StatisticsHome from './pages/StatisticsHome';
+import ExpensePage from './pages/ExpensePage';
+import LoanPage from './pages/LoanPage';
+import LoanDetailPage from './pages/LoanDetailPage';
 
 import './App.css';
 import { FeedbackHost } from './components/feedback';
@@ -13,6 +16,8 @@ import { FeedbackHost } from './components/feedback';
 const PAGE_TITLES: Record<string, string> = {
   '/': '운행',
   '/payments': '입금',
+  '/expenses': '지출',
+  '/loans': '대출',
   '/stats': '통계',
   '/customers': '거래처 관리'
 };
@@ -31,7 +36,7 @@ function App() {
 
       {/* 모바일 상단 바: 화면 제목 + 거래처 관리 */}
       <div className="top-bar">
-        <strong>{PAGE_TITLES[pathname] ?? ''}</strong>
+        <strong>{PAGE_TITLES[pathname] ?? (pathname.startsWith('/loans/') ? '대출' : '')}</strong>
         <NavLink to="/customers" className="top-bar-link">
           ⚙ 거래처
         </NavLink>
@@ -45,6 +50,14 @@ function App() {
 
           <NavLink to="/payments">
             입금
+          </NavLink>
+
+          <NavLink to="/expenses">
+            지출
+          </NavLink>
+
+          <NavLink to="/loans">
+            대출
           </NavLink>
 
           <NavLink to="/stats">
@@ -72,6 +85,21 @@ function App() {
           <Route
             path="/customers"
             element={<CustomerPage />}
+          />
+
+          <Route
+            path="/expenses"
+            element={<ExpensePage />}
+          />
+
+          <Route
+            path="/loans"
+            element={<LoanPage />}
+          />
+
+          <Route
+            path="/loans/:loanId"
+            element={<LoanDetailPage />}
           />
 
           <Route

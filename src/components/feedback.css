@@ -70,7 +70,7 @@
   gap: 8px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-width: 1024px) and (pointer: coarse) {
   /* 모바일 하단 탭 위로 */
   .toast-stack {
     bottom: calc(72px + env(safe-area-inset-bottom));

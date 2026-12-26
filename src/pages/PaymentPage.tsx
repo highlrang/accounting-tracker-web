@@ -6,6 +6,7 @@ import '../components/Form.css';
 
 import Modal from '../components/Modal';
 import SearchPanel from '../components/SearchPanel';
+import ReceivableSummary from '../components/ReceivableSummary';
 import Pagination from '../components/Pagination';
 import CustomerSelect from '../components/CustomerSelect';
 
@@ -1065,6 +1066,8 @@ function PaymentPage() {
   return (
 
     <div className="payment-page">
+
+      <ReceivableSummary refreshKey={payments} />
 
       {/* 검색 영역 */}
 
